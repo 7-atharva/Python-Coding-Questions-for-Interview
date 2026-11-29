@@ -1,0 +1,33 @@
+# WAP to find the Key in Dictionary
+
+d = {"Dhoni": 7, "Jadeja": 8, "Raina": 23, "Watson":22}
+user_ip = input("Enter Key To search in Dic: ")
+if user_ip in d.keys():
+  print("Values is present in Dic Value is : ",d[user_ip])
+else:
+  print("Value is not present in Dic")
+
+# WAP to Concatenate 2 Dictionary
+d1 = {'CSK': 7, 'MI': 18, 'KKR':23, 'HDB': 6}
+d2 = {'Dhoni': 77, 'Rohit': 14, 'Virat': 18}
+d1.update(d2)
+print(d1)
+
+# WAP to do multiplecation of all the values in Dictionary
+d = {'CSK': 7, 'MI': 18, 'KKR':23, 'HDB': 6}
+m_values = 1
+for i in d:
+  m_values = m_values*d[i] # we initialize m_values as 1 becuase it mutiple with values ex : 7 * 1 = 7 if use initialize with 0 so 7 * 0 = 0 thats whys use initialize m_value with 1
+print(m_values)
+
+# WAP to Calculate sum of al values in Dictionary
+d = {'CSK': 7, 'MI': 18, 'KKR':23, 'HDB': 6}
+total = sum(d.values())
+print(total)
+
+# or Another approch using for loop
+m_values = 0
+for i in d:
+  m_values = m_values+d[i] 
+print(m_values)
+

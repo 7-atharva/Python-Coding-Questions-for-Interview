@@ -110,3 +110,40 @@ print(common)
 
 common_list = list(set(list1) & set(list2))
 print(common_list)
+
+# WAP to Find duplicate elements in a list
+arr = [1, 2, 3, 2, 4, 1, 5]
+
+freq = {}
+
+for i in arr:
+  freq[i] = freq.get(i, 0) + 1
+for i, count in freq.items():
+  if count > 1:
+    print(i)
+
+# WAP to Find the first non-repeating element
+# Question: Find the first element that appears only once.
+list1 = [1, 2, 3, 2, 4, 1, 4]
+
+freq = {}
+
+for i in list1:
+  freq[i] = freq.get(i, 0) + 1
+
+for i in list1:
+  if freq[i] == 1:
+    print(i)
+    break
+
+# WAP to Find the key with the maximum value
+
+Subject = {"Python" : 45, "Java" : 70, "DSA" : 77}
+
+max_value = max(Subject, key=Subject.get)
+print(max_value)
+
+# OR WAP to Get the Maximum Value
+
+max = max(Subject.values())
+print(max)

@@ -54,3 +54,38 @@ for char in text:
   if char in vowel:
     freq[char] = freq.get(char, 0)+1
 print(freq)
+
+# WAP to Count the frequency of characters in a string
+text = "hello world"
+freq = {}
+
+for char in text:
+  freq[char] = freq.get(char, 0)+1
+print(freq)
+
+# WAP to Find the most frequent character
+text = "hello world"
+freq = {}
+
+for char in text:
+  freq[char] = freq.get(char, 0)+1
+max_char = max(freq, key=freq.get)
+print(max_char)
+
+# WAP to Check whether two strings are anagrams
+
+s1 = "listen"
+s2 = "silent"
+
+freq = {}
+
+for char in s1:
+  freq[char] = freq.get(char, 0) + 1
+
+for char in s2:
+  freq[char] = freq.get(char, 0) - 1
+
+if all(value == 0 for value in freq.values()):
+  print("Aanagram")
+else:
+  print("Not Aanagram")

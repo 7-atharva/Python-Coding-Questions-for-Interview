@@ -89,3 +89,24 @@ if all(value == 0 for value in freq.values()):
   print("Aanagram")
 else:
   print("Not Aanagram")
+
+# WAP to Find common elements in two lists
+list1 = [1,2,3,4,5]
+list2 = [6,2,3,4,7]
+
+freq = {}
+common=[]
+
+for i in list1:
+  freq[i] = freq.get(i, 0)+1
+
+for i in list2:
+  if freq.get(i, 0) > 0:
+    common.append(i)
+    freq[i] -= 1
+print(common)
+
+ # OR Another Approch to do this thing using an Set(Where we re doing an Type Casting)
+
+common_list = list(set(list1) & set(list2))
+print(common_list)

@@ -31,3 +31,26 @@ for i in d:
   m_values = m_values+d[i] 
 print(m_values)
 
+# WAP to Count the frequency of each element in a list
+l = [1,2,3,4,3,2,1,6,7,7,7]
+freq = {}
+for i in arr:
+  freq[i] = freq.get(i,0)+1
+print(freq)
+
+# WAP to Find the most frequent element 
+l = [1,2,3,4,3,2,1,6,7,7,7]
+freq = {}
+for i in arr:
+  freq[i] = freq.get(i,0)+1
+max_ele = max(freq, key=freq.get)
+print(max_ele)
+
+# WAP to Find the Count of Each Vowel
+text = "Hello World"
+vowel = "aeiouAEIOU"
+freq = {}
+for char in text:
+  if char in vowel:
+    freq[char] = freq.get(char, 0)+1
+print(freq)

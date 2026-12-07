@@ -147,3 +147,12 @@ print(max_value)
 
 max = max(Subject.values())
 print(max)
+
+# Removing Duplicate Elements from the list wihtout using any Pre-define functions
+l1 = [10,20,30,10,30,40,50]
+for i in range(len(l1)):
+  for j in range(i):
+    if l1[i] == l1[j]:
+      break
+  else:
+    print(l1[i], end=" ")

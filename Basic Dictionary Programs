@@ -156,3 +156,14 @@ for i in range(len(l1)):
       break
   else:
     print(l1[i], end=" ")
+
+# Removing Duplicate Elements from the list wihtout using any Pre-define functions
+l1 = [10,20,30,10,30,40,50]
+unique = []
+for i in l1:
+  for j in unique:
+    if i == j:
+      break
+  else:
+    unique += [i]
+print(unique)

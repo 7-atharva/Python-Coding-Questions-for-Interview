@@ -15,6 +15,7 @@ Mode	Name	What It Does
 import json
 
 # 2. Create (or Open) a file named 'data.json' in write mode ("w")
+# The with statement is used to open a file safely. It automatically closes the file after the block finishes, even if an exception occurs.
 # 'with' automatically closes the file safely when the block finishes
 with open("data.json", "w") as f:   # as called alias means giving an other name to that file and perfoming an operations on that
   # 3. Write a JSON-formatted text string into the file
@@ -114,6 +115,9 @@ with open("notes.txt","r") as f:
 print(firstline)
 print(secondline)
 
+# Using x we can create an new file but if already exists so it will throw an error 
+with open("notes.txt","x") as f:
+  f.write("New File")
 
 # Using this we can delete an Created File
 import os
@@ -161,3 +165,110 @@ print(data)
 # Print the converted Python dictionary and check its type (<class 'dict'>)
 print(data)
 print(type(data))
+
+
+Q14. What is the tell() method?
+tell() returns the current position of the file cursor.
+
+with open("notes.txt","r") as f:
+  print(f.tell())
+  f.read(5)
+  print(f.tell())
+
+Q14. What is the tell() method?
+tell() returns the current position of the file cursor.
+
+with open("notes.txt","r") as f:
+  print(f.seek(5))   # output : 5 return the index position
+
+Q16. What is the difference between seek() and tell()?
+seek()	tell()
+Moves the cursor	Returns cursor position
+Changes position	Checks position
+
+# Q17. What is the flush() method?
+# flush() forces buffered data to be written to the file immediately.
+with open("notes.txt","w") as f:
+  f.write("Written data to the file Immediately")
+  f.flush()
+
+Q18. What is the truncate() method?
+It reduces the file size to a specified number of bytes.
+
+with open("notes.txt","r+") as f:
+  f.truncate(5)
+If the file contained Hello Python, it becomes Hello.
+
+Q19. What is the file cursor?
+A file cursor is a pointer that represents the current position from which reading or writing takes place.
+
+Q20. How do you check whether a file exists?
+Use the os module or pathlib.
+
+import os
+if os.path.exists("notes.txt"):
+  print("File exisis")
+else:
+  print()
+
+3. Exception handling in file handling
+Q21. What is exception handling in file handling?
+It means handling errors that may occur while opening, reading or writing files.
+
+try:
+  with open("notes.txt","r") as f:
+    print(f.read())
+except FileNotFoundError:
+    print("File Not Found")
+except PermissionError:
+    print("Permisstion Denied")
+finally:     # The finally block always executes whether an exception occurs or not.
+    print("Execution completed")
+
+# Q25. How do you write a CSV file?
+
+import pandas as pd
+deta = {
+    "name" : "Athavra",
+    "Location": "Nagpur",
+    "Array" : [1,2,3,4,5]
+}
+
+df = pd.DataFrame(deta)
+df.to_csv("output.csv", index=False)
+
+import os 
+os.path.exists("output.csv")
+
+# Q26. How do you read a CSV file in Python?
+# Use the csv module or Pandas.
+
+# Using Pandas:
+
+import pandas as pd
+
+df = pd.read_csv("output.csv")
+print(df.head())
+
+Q28. Difference between json.load() and json.loads()?
+Method	Purpose
+json.load()	Reads JSON from a file
+json.loads()	Converts a JSON string into a Python object
+
+# Q29. How do you read a text file containing Hindi or Devanagari characters?
+# Use UTF-8 encoding.
+# note UTF-8 supports Unicode characters, including Hindi, Marathi and other languages.
+# This is especially relevant to the Devanagari text collection project.
+with open("enghin.txt","w") as f:
+  f.write("I'm Atharva Kewate \nमैं अथर्व हूँ।")
+with open("enghin.txt","r",encoding="utf-8") as f:
+  data = f.read()
+  print(data)
+
+# Q30. What is binary file handling?
+# Binary file handling is used to read and write non-text files such as images, PDFs, audio and videos.
+# - rb: Read binary.
+# - wb: Write binary.
+
+with open("image.jpg","rb") as f:
+  data = f.read()

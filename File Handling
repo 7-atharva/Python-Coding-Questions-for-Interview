@@ -4,11 +4,11 @@
 Answer: File modes tell Python whether you want to read, overwrite, add to, or create a file.
 
 Mode	Name	What It Does
-- "r"	Read (Default)	Opens a file for reading. Throws FileNotFoundError if it doesn't exist.
-- "w"	Write	Creates a new file or erases everything inside an existing file to write fresh data.
-- "a"	Append	Adds new data to the end of an existing file without deleting old content.
-- "x"	Exclusive Create	Creates a brand-new file, but throws FileExistsError if it already exists.
-- "rb" / "wb"	Binary Mode	Used for non-text files like images, PDFs, or AI model weights (.pt).
+ "r"	Read (Default)	Opens a file for reading. Throws FileNotFoundError if it doesn't exist.
+ "w"	Write	Creates a new file or erases everything inside an existing file to write fresh data.
+ "a"	Append	Adds new data to the end of an existing file without deleting old content.
+ "x"	Exclusive Create	Creates a brand-new file, but throws FileExistsError if it already exists.
+ "rb" / "wb"	Binary Mode	Used for non-text files like images, PDFs, or AI model weights (.pt).
 
 
 # 1. Import Python's built-in 'json' module to work with JSON data

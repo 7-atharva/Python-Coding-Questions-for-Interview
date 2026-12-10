@@ -86,6 +86,67 @@ print(type(json_string))
 # json.loads() converts that JSON string back into a Python dictionary (used when receiving API responses)
 data = json.loads(json_string)
 
+# Another way to read an or write or create an file using this way
+f = open("data.json", "r")
+data = f.read()
+print(data)
+print(type(data))
+f.close()
+
+# We can also read sub text of txt file
+f = open("notes.txt", "r")
+data = f.read(5)
+print(data)
+
+with open("notes.txt","w") as f:
+  f.write("Hello \n Sir")
+with open("notes.txt","r") as f:
+  content = f.read()
+print(content)
+
+# Using this we can delete an Created File
+import os
+
+os.remove(notes.txt)
+
+# If we want to replace an any text in file 
+with open("notes.txt","r") as f:
+  data = f.read()
+
+new_data = data.replace("Sir", "Atharva")
+
+with open("notes.txt", "w") as f:
+  f.write(new_data)
+print(new_data)
+
+# If we want to find any Perticular text in File 
+word = "Atharva"
+with open("notes.txt", "r") as f:
+  if(word in data):
+    print("word found")
+  else:
+    print("word not found")
+  data = f.read()
+  
+
+# WAP to check how many even numbers are Present in the Text file give the count
+
+count = 0
+with open("even.txt","w") as f:
+  f.write("1,2,3,5,7,8,9,10")
+with open("even.txt","r") as f:
+  data = f.read()
+  
+  nums = data.split(",")
+  for i in nums:
+    if(int(i) % 2 == 0):
+      count += 1
+print(count)
+
+with open("data.json", "r") as f:
+  data = json.load(f)
+print(data)
+
 # Print the converted Python dictionary and check its type (<class 'dict'>)
 print(data)
 print(type(data))

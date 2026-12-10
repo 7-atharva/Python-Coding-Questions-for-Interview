@@ -104,6 +104,17 @@ with open("notes.txt","r") as f:
   content = f.read()
 print(content)
 
+# We can read single line or multiple lines from the Text file
+with open("notes.txt","a") as f:
+  f.write("Good Moring \nIndia")
+
+with open("notes.txt","r") as f:
+  firstline = f.readline() # This f.readline print the single line
+  secondline = f.readlines() # This Print all line of text file
+print(firstline)
+print(secondline)
+
+
 # Using this we can delete an Created File
 import os
 

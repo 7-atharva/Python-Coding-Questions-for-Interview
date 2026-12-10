@@ -104,7 +104,7 @@ with open("notes.txt","r") as f:
   content = f.read()
 print(content)
 
-# We can read single line or multiple lines from the Text file
+# using append function we can add the new content as the end of the existing file
 with open("notes.txt","a") as f:
   f.write("Good Moring \nIndia")
 

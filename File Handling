@@ -272,3 +272,29 @@ with open("enghin.txt","r",encoding="utf-8") as f:
 
 with open("image.jpg","rb") as f:
   data = f.read()
+
+# Q31. How do you write data into an Excel file?
+# import pandas as pd
+
+df = pd.DataFrame({
+    "Name": ["Atharva", "Rahul"],
+    "Marks": [85, 90]
+})
+
+df.to_excel("output.xlsx", index=False)
+
+
+# Q32 How do you read an Excel file in Python?
+df = pd.read_excel("output.xlsx")
+print(df.head())
+
+# 5. Directory and file management
+# Q33. How do you create a folder using Python?
+
+import os
+os.mkdir("Folder")
+
+Q35. How do you create nested directories?
+
+os.makedirs("Data/Images/Training", exist_ok=True)
+

@@ -29,12 +29,10 @@ with open("notes.txt", "r") as f:
 
 # 4. Print the loaded text
 print(content)
-
 # 5. Confirm that Python loaded it as a String (<class 'str'>)
 print(type(content))
 
 
-# 1. Import Python's built-in 'json' module
 import json
 
 # 2. Create a normal Python dictionary
@@ -55,5 +53,26 @@ with open("data.json", "w") as f:
 # 5. Open 'data.json' in read mode ("r") to verify it saved properly
 with open("data.json", "r") as f:
     loaded_data = json.load(f)
-
 print(loaded_data)
+
+
+import json
+
+dic = {
+    "name": "Atharva",
+    "lastname": "Kewate",
+    "No": 7
+}
+# json.dumps() converts a Python dictionary into a JSON string in RAM (used for sending data over APIs/networks without creating a file)
+json_string = json.dumps(dic, indent=4)
+
+# Print the formatted JSON string and check its type (<class 'str'>)
+print(json_string)
+print(type(json_string))
+
+# json.loads() converts that JSON string back into a Python dictionary (used when receiving API responses)
+data = json.loads(json_string)
+
+# Print the converted Python dictionary and check its type (<class 'dict'>)
+print(data)
+print(type(data))

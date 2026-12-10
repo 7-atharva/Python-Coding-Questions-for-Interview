@@ -1,0 +1,59 @@
+# 1. Import Python's built-in 'json' module to work with JSON data
+import json
+
+# 2. Create (or Open) a file named 'data.json' in write mode ("w")
+# 'with' automatically closes the file safely when the block finishes
+with open("data.json", "w") as f:
+  # 3. Write a JSON-formatted text string into the file
+  f.write('{"name": "Atharva", "lastname": "Kewate"}')
+
+# 4. Open the same 'data.json' file in read mode ("r")
+with open("data.json", "r") as f:
+  # 5. Read the JSON file and convert it into a Python dictionary
+  data = json.load(f)
+
+# 6. Print the entire Python dictionary: {'name': 'Atharva', 'lastname': 'Kewate'}
+print(data)
+# 7. Access and print only the value paired with the key "name": Atharva
+print(data["name"])
+
+
+# 1. Create a sample .txt file and write text into it (for testing)
+with open("notes.txt", "w") as f:
+    f.write("Hello Atharva!\nWelcome to Python.")
+
+# 2. Open the .txt file in read mode ("r")
+with open("notes.txt", "r") as f:
+    # 3. Read all text from the file and store it inside a Python String variable
+    content = f.read()
+
+# 4. Print the loaded text
+print(content)
+
+# 5. Confirm that Python loaded it as a String (<class 'str'>)
+print(type(content))
+
+
+# 1. Import Python's built-in 'json' module
+import json
+
+# 2. Create a normal Python dictionary
+user_data = {
+    "name": "Atharva",
+    "lastname": "Kewate",
+    "skills": ["Python", "Git"]
+}
+# 3. Open (or create) 'data.json' in write mode ("w")
+with open("data.json", "w") as f:
+    # 4. Save the Python dictionary directly into the file
+    # 'indent=4' formats the JSON neatly across multiple lines instead of one cramped line
+  # Quick Tip: dump vs. dumps
+  # • json.dump() (no s): Saves directly to a file (what you used above).
+  # • json.dumps() (with s for string): Converts a dictionary into a JSON string variable inside Python without creating a file.
+    json.dump(user_data, f, indent=4)
+
+# 5. Open 'data.json' in read mode ("r") to verify it saved properly
+with open("data.json", "r") as f:
+    loaded_data = json.load(f)
+
+print(loaded_data)

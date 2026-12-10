@@ -110,7 +110,7 @@ with open("notes.txt","a") as f:
 
 with open("notes.txt","r") as f:
   firstline = f.readline() # This f.readline print the single line
-  secondline = f.readlines() # This Print all line of text file
+  secondline = f.readlines() # This f.readlines Returns all lines as a list.
 print(firstline)
 print(secondline)
 

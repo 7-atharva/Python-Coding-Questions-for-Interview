@@ -16,7 +16,7 @@ import json
 
 # 2. Create (or Open) a file named 'data.json' in write mode ("w")
 # 'with' automatically closes the file safely when the block finishes
-with open("data.json", "w") as f:
+with open("data.json", "w") as f:   # as called alias means giving an other name to that file and perfoming an operations on that
   # 3. Write a JSON-formatted text string into the file
   f.write('{"name": "Atharva", "lastname": "Kewate"}')
 

@@ -226,16 +226,24 @@ finally:     # The finally block always executes whether an exception occurs or 
     print("Execution completed")
 
 # Q25. How do you write a CSV file?
-
+# 1. Import the pandas library and give it the standard short nickname 'pd'
 import pandas as pd
+
+# 2. Create a Python dictionary where keys become column headers ("name", "Location", "Array")
+# Because "Array" has 5 items, pandas automatically repeats "Athavra" and "Nagpur" across all 5 rows
 deta = {
     "name" : "Athavra",
     "Location": "Nagpur",
-    "Array" : [1,2,3,4,5]
+    "Array" : [1, 2, 3, 4, 5]
 }
 
+# 3. Convert the dictionary into a pandas DataFrame (a 2D table with rows and columns)
 df = pd.DataFrame(deta)
+
+# 4. Save the DataFrame table into a new CSV file named 'output.csv'
+# 'index=False' stops pandas from saving the extra row-number column (0, 1, 2, 3, 4) into the file
 df.to_csv("output.csv", index=False)
+
 
 import os 
 os.path.exists("output.csv")

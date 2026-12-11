@@ -288,9 +288,7 @@ df = pd.DataFrame({
     "Name": ["Atharva", "Rahul"],
     "Marks": [85, 90]
 })
-
 df.to_excel("output.xlsx", index=False)
-
 
 # Q32 How do you read an Excel file in Python?
 df = pd.read_excel("output.xlsx")
@@ -306,3 +304,58 @@ Q35. How do you create nested directories?
 
 os.makedirs("Data/Images/Training", exist_ok=True)
 
+# Q36. How do you list all files in a folder?
+import os
+# 2. Look inside the folder named "Data" and return a list of all file and subfolder names inside it
+files = os.listdir("Data")
+
+# 3. Print that list of names (e.g., ['image1.jpg', 'notes.txt', 'subfolder'])
+print(file)
+
+# Q37. How do you delete a file?
+
+os.remove("sample.txt")
+
+# Q38. How do you rename a file?
+
+os.rename("sample.txt", "new_name.txt")
+
+This code reads a large text file (large.txt) one line at a time without overloading your computer's RAM, 
+cleans up extra blank spaces or newlines at the edges of each line, and prints it.
+
+with open("Large.txt", "r", encoding="utf-8") as f:
+    
+    # 2. Loop through the file object directly—this loads ONLY ONE line into memory at a time
+    for line in f:
+        
+        # 3. .strip() removes the invisible '\n' (newline) at the end of each line so print() doesn't add double blank lines
+        print(line.strip())
+
+# Q42. How do you count the number of lines in a file?
+
+with open("notes.txt", "r") as f:
+  lines = f.readlines()
+print("Totsl No of Lines in File :", len(lines))
+
+# For very large files, use a loop:
+
+count = 0
+
+with open("large.txt","r") as f:
+  for line in f:
+    count += 1
+print(count)
+
+# Q43. How do you count words in a text file?
+
+with open("notes.txt","r") as f:
+  text = f.read()
+  words = text.split()
+  print("Total Words in File :", len(words))
+
+  # Q44. How do you search for a particular word in a file?
+  with open("notes.txt", "r") as f:
+    if "data" in f.read():
+      print("Text Found")
+    else:
+      print("Text Not Found")

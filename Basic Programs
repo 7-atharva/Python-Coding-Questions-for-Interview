@@ -218,3 +218,6 @@ print(double)
 lcdouble = [n * 2 for n in l1]
 print(lcdouble)
 
+# We can also print the Square of the list of each elements
+square = [n ** 2 for n in l1]
+print(square)

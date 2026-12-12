@@ -138,6 +138,10 @@ json_dic = json.loads(dic)
 print(type(json_dic))
 print(json_dic)
 
+• "What is serialization and deserialization in Python?"
+	• How to answer: Serialization is converting a Python object (like a dict) into a JSON string/file (dump/dumps). 
+	• Deserialization is converting JSON back into a Python object (load/loads).
+
 
 # We can also read sub text of txt file
 f = open("notes.txt", "r")

@@ -69,9 +69,8 @@ with open("data.json", "r") as f:
     loaded_data = json.load(f)
 print(loaded_data)
 
-
+# How to create an dictionary and add it into the json using dumps to json string 
 import json
-
 dic = {
     "name": "Atharva",
     "lastname": "Kewate",
@@ -93,6 +92,52 @@ data = f.read()
 print(data)
 print(type(data))
 f.close()
+
+1. json.dump() — Save Python Dictionary to a File
+Use this when you want to write and store your dictionary inside a .json file.
+
+import json
+dic = {
+    "name": "John",
+    "age": 30,
+    "city": "New York"
+}
+with open("data.json","w") as f:
+  json.dump(dic, f, indent=4)
+
+with open("data.json","r") as f:
+  data = json.load(f)
+print(data)
+
+2. json.load() — Read a JSON File into Python
+Use this when you already have a .json file and want to bring its data into Python as a dictionary.
+
+with open("data.json","r") as f:
+  data = json.load(f)
+print(data)
+
+3. json.dumps() — Convert Dictionary to a JSON String
+Use this when you do not want a file, and just want a JSON-formatted text string in your code (for sending to an API or pretty-printing).
+
+import json
+dic = {
+    "name": "John",
+    "age": 30,
+    "city": "New York"
+}
+json_str = json.dumps(dic, indent=4)
+print(type(json_str))
+print(json_str)
+
+4. json.loads() — Convert a JSON String into a Python Dictionary
+Use this when you receive raw JSON text (like from a web API) and want to turn it into a Python dictionary so you can access its keys.
+
+import json
+dic = '{"name": "John", "age": 30, "city": "New York"}'
+json_dic = json.loads(dic)
+print(type(json_dic))
+print(json_dic)
+
 
 # We can also read sub text of txt file
 f = open("notes.txt", "r")

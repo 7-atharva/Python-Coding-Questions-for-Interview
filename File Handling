@@ -142,6 +142,23 @@ print(json_dic)
 	• How to answer: Serialization is converting a Python object (like a dict) into a JSON string/file (dump/dumps). 
 	• Deserialization is converting JSON back into a Python object (load/loads).
 
+# json file error handling
+import json
+try: # Block of code where Error can occurs such as check file is present or not
+  with open("data.json","r") as f:
+    data = json.load(f)
+  print("File Found",data)
+# A FileNotFoundError occurs when Python cannot find the specified JSON file. Instead of crashing, we can display a user-friendly message. 
+except FileNotFoundError:  # The try block executes the file-reading code. If the file does not exist, Python raises a FileNotFoundError. 
+  print("File Not Found")
+# A JSONDecodeError occurs when the JSON file contains invalid or improperly formatted JSON data.
+# json.load() expects the file content to follow valid JSON syntax.
+# If the JSON data contains errors such as missing commas, unmatched braces or incorrect quotes, Python raises a JSONDecodeError.
+# The except json.JSONDecodeError block catches the error and displays a clear message.
+# This helps identify JSON formatting issues without crashing the program.
+except json.JSONDecodeError: 
+  print("Invalid JSON format")
+
 
 # We can also read sub text of txt file
 f = open("notes.txt", "r")
